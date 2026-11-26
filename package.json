@@ -1,0 +1,23 @@
+{
+  "name": "uno-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Jogo UNO multiplayer com servidor autoritativo, WebSocket e TCP",
+  "scripts": {
+    "start": "node src/server/index.js",
+    "tcp": "node src/server/tcp-server.js",
+    "test": "node --test",
+    "test:tcp": "node src/server/tcp-client.js",
+    "iniciar": "node src/server/index.js",
+    "testar": "node --test",
+    "iniciar:tcp": "node src/server/tcp-server.js",
+    "testar:tcp": "node src/server/tcp-client.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "ws": "^8.18.3"
+  }
+}

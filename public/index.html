@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101827">
+    <title>UNO — jogo multiplayer</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/client.js"></script>
+  </head>
+  <body>
+    <header class="barra-superior">
+      <a class="marca" href="/" aria-label="UNO início"><span class="simbolo-marca">U</span> UNO <span class="subtitulo-marca">MULTIJOGADOR</span></a>
+      <span id="estado-conexao" class="estado-conexao"><i></i> Conectando...</span>
+    </header>
+    <main>
+      <section id="tela-entrada" class="tela-entrada">
+        <div class="area-destaque">
+          <p class="rotulo-secao">Jogue com quem quiser</p>
+          <h1>Uma carta pode<br><span>mudar tudo.</span></h1>
+          <p class="texto-destaque">Crie uma sala, compartilhe o código e jogue UNO em tempo real. De 2 a 4 jogadores.</p>
+          <div class="exibicao-cartas" aria-hidden="true">
+            <div class="carta-exibida vermelho">7</div>
+            <div class="carta-exibida amarelo">↻</div>
+            <div class="carta-exibida azul">+2</div>
+            <div class="carta-exibida coringa">UNO</div>
+          </div>
+        </div>
+        <div class="cartao-entrada">
+          <div class="abas-entrada" role="tablist">
+            <button class="aba ativa" data-tab="criar" role="tab" aria-selected="true">Criar sala</button>
+            <button class="aba" data-tab="entrar" role="tab" aria-selected="false">Entrar com código</button>
+          </div>
+          <form id="formulario-criar" class="formulario-entrada">
+            <label for="nome-criador">Seu nome</label>
+            <input id="nome-criador" name="nome" maxlength="20" placeholder="Como podemos te chamar?" autocomplete="nickname" required>
+            <button class="botao-principal" type="submit">Criar uma sala <span>→</span></button>
+          </form>
+          <form id="formulario-entrar" class="formulario-entrada oculto">
+            <label for="nome-jogador">Seu nome</label>
+            <input id="nome-jogador" name="nome" maxlength="20" placeholder="Como podemos te chamar?" autocomplete="nickname" required>
+            <label for="campo-codigo-sala">Código da sala</label>
+            <input id="campo-codigo-sala" name="codigoSala" maxlength="6" placeholder="Ex.: A1B2C3" class="campo-codigo" required>
+            <button class="botao-principal" type="submit">Entrar na partida <span>→</span></button>
+          </form>
+          <p class="nota-entrada">Sem cadastro. Só diversão.</p>
+        </div>
+      </section>
+
+      <section id="tela-sala" class="tela-sala oculto" aria-live="polite">
+        <div class="cabecalho-sala">
+          <div><p class="rotulo-secao">SALA DE JOGO</p><h1 id="titulo-sala">Sala</h1></div>
+          <button id="botao-sair" class="botao-discreto">Sair da sala</button>
+        </div>
+        <div id="painel-espera" class="painel-espera oculto">
+          <div class="texto-espera">
+            <div class="area-codigo-sala"><span>CÓDIGO DA SALA</span><button id="botao-copiar-codigo" class="campo-codigo-sala"></button></div>
+            <p>Compartilhe o código para chamar outros jogadores.</p>
+          </div>
+          <div class="lista-jogadores-sala">
+            <h2>Jogadores <span id="contagem-jogadores"></span></h2>
+            <div id="lista-jogadores" class="lista-jogadores"></div>
+            <button id="botao-iniciar" class="botao-principal" disabled>Iniciar partida <span>→</span></button>
+            <p id="dica-inicio" class="dica">Aguardando mais jogadores (mínimo 2).</p>
+          </div>
+        </div>
+
+        <div id="painel-partida" class="painel-partida oculto">
+          <div class="dados-partida">
+            <span id="indicador-vez" class="indicador-vez"></span>
+            <span id="indicador-sentido" class="indicador-sentido"></span>
+          </div>
+          <div id="adversarios" class="adversarios"></div>
+          <div class="area-mesa">
+            <div class="monte-compra">
+              <button id="botao-comprar" class="carta-do-monte" aria-label="Comprar carta"><span>UNO</span></button>
+              <small id="quantidade-baralho"></small>
+            </div>
+            <div class="area-descarte">
+              <div id="carta-topo" class="carta-uno carta-topo"></div>
+              <span id="cor-ativa" class="cor-ativa"></span>
+            </div>
+          </div>
+          <p id="ultima-acao" class="ultima-acao"></p>
+          <div class="area-mao">
+            <div class="cabecalho-mao"><h2>Sua mão</h2><span id="quantidade-cartas"></span></div>
+            <div id="mao" class="mao"></div>
+          </div>
+          <div id="faixa-vencedor" class="faixa-vencedor oculto"></div>
+        </div>
+      </section>
+    </main>
+    <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+    <dialog id="dialogo-cores" class="dialogo-cores">
+      <form method="dialog">
+        <h2>Escolha uma cor</h2>
+        <div class="opcoes-de-cor">
+          <button value="vermelho" class="opcao-cor vermelho" aria-label="Vermelho"></button>
+          <button value="amarelo" class="opcao-cor amarelo" aria-label="Amarelo"></button>
+          <button value="verde" class="opcao-cor verde" aria-label="Verde"></button>
+          <button value="azul" class="opcao-cor azul" aria-label="Azul"></button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

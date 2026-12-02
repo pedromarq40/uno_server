@@ -1,3 +1,5 @@
+//gerenciador de salas das partidas do jogo
+
 import { randomBytes as gerarBytesAleatorios, randomUUID as gerarUUID } from "node:crypto"
 import { Jogador } from "../domain/player.js"
 import { JogoUno } from "../domain/uno-game.js"

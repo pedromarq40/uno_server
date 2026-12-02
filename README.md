@@ -2,6 +2,10 @@
 
 Jogo UNO para 2 a 4 jogadores em navegador. O servidor Node.js mantém o estado oficial de cada sala, valida as ações e distribui atualizações privadas/públicas via WebSocket. O projeto também inclui um servidor TCP com um Worker por cliente para demonstrar sockets e `worker_threads`.
 
+## Interface
+
+O front-end (`public/`) usa **Tailwind CSS** carregado por CDN: não há etapa de build, e as classes ficam em `public/index.html` e `public/client.js`. O navegador precisa de internet para carregar o Tailwind e as fontes.
+
 ## Requisitos
 
 - Node.js 20 ou superior e npm.

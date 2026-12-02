@@ -5,100 +5,167 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#101827">
     <title>UNO — jogo multiplayer</title>
-    <link rel="stylesheet" href="/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"DM Sans"', "ui-sans-serif", "system-ui", "sans-serif"],
+              display: ['"Space Grotesk"', "ui-sans-serif", "system-ui", "sans-serif"],
+            },
+            colors: {
+              fundo: "#101827",
+              painel: "#192437",
+              "painel-claro": "#202e44",
+              texto: "#f4f6fb",
+              secundario: "#9aa8ba",
+              destaque: "#f3c64e",
+              uno: { vermelho: "#ef4b55", amarelo: "#f7c843", verde: "#21aa73", azul: "#287cdd" },
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      /* Só o que o Tailwind não expressa de forma legível */
+      body { background: radial-gradient(ellipse at 75% 15%, #243650 0, #101827 48%) fixed; }
+      .fundo-coringa { background: conic-gradient(#ef4b55 0 25%, #287cdd 0 50%, #f7c843 0 75%, #21aa73 0); }
+      .fundo-monte { background: repeating-linear-gradient(45deg, #212d43, #212d43 6px, #293750 6px, #293750 12px); }
+    </style>
     <script type="module" src="/client.js"></script>
   </head>
-  <body>
-    <header class="barra-superior">
-      <a class="marca" href="/" aria-label="UNO início"><span class="simbolo-marca">U</span> UNO <span class="subtitulo-marca">MULTIJOGADOR</span></a>
-      <span id="estado-conexao" class="estado-conexao"><i></i> Conectando...</span>
+  <body class="min-h-screen font-sans text-texto antialiased">
+    <header class="flex h-[74px] items-center justify-between border-b border-white/[.07] px-6 md:px-[6vw]">
+      <a class="flex items-center gap-2.5 font-display text-xl font-bold tracking-[.04em]" href="/" aria-label="UNO início">
+        <span class="grid h-[31px] w-[31px] -rotate-12 place-items-center rounded-full bg-destaque text-[#141d2a]">U</span>
+        UNO
+        <span class="ml-0.5 font-sans text-[10px] font-semibold tracking-[.17em] text-secundario">MULTIJOGADOR</span>
+      </a>
+      <span id="estado-conexao" class="text-xs text-secundario"><i class="mr-[7px] inline-block h-[7px] w-[7px] rounded-full bg-uno-vermelho"></i> Conectando...</span>
     </header>
-    <main>
-      <section id="tela-entrada" class="tela-entrada">
-        <div class="area-destaque">
-          <p class="rotulo-secao">Jogue com quem quiser</p>
-          <h1>Uma carta pode<br><span>mudar tudo.</span></h1>
-          <p class="texto-destaque">Crie uma sala, compartilhe o código e jogue UNO em tempo real. De 2 a 4 jogadores.</p>
-          <div class="exibicao-cartas" aria-hidden="true">
-            <div class="carta-exibida vermelho">7</div>
-            <div class="carta-exibida amarelo">↻</div>
-            <div class="carta-exibida azul">+2</div>
-            <div class="carta-exibida coringa">UNO</div>
+
+    <main class="mx-auto max-w-[1160px] px-5 pb-[60px] pt-10 md:px-7 md:pb-[90px] md:pt-[70px]">
+      <!-- Tela de entrada -->
+      <section id="tela-entrada" class="grid min-h-[570px] items-center gap-[30px] md:grid-cols-[1.15fr_.85fr] md:gap-[9%]">
+        <div>
+          <p class="text-[11px] font-bold tracking-[.18em] text-destaque">Jogue com quem quiser</p>
+          <h1 class="my-3.5 font-display text-[47px] font-bold leading-[1.04] tracking-[-.055em] md:text-[clamp(42px,6vw,68px)]">
+            Uma carta pode<br><span class="text-destaque">mudar tudo.</span>
+          </h1>
+          <p class="max-w-[420px] leading-[1.7] text-secundario">Crie uma sala, compartilhe o código e jogue UNO em tempo real. De 2 a 4 jogadores.</p>
+          <div class="hidden px-3 pt-7 md:flex" aria-hidden="true">
+            <div class="mr-[-15px] grid h-[116px] w-[81px] -rotate-[8deg] place-items-center rounded-[15px] border-[5px] border-white bg-uno-vermelho font-display text-[38px] font-bold text-white shadow-[0_9px_22px_#0005]">7</div>
+            <div class="mr-[-15px] grid h-[116px] w-[81px] -translate-y-3 rotate-[7deg] place-items-center rounded-[15px] border-[5px] border-white bg-uno-amarelo font-display text-[38px] font-bold text-[#172033] shadow-[0_9px_22px_#0005]">↻</div>
+            <div class="mr-[-15px] grid h-[116px] w-[81px] -rotate-[4deg] translate-y-[3px] place-items-center rounded-[15px] border-[5px] border-white bg-uno-azul font-display text-[38px] font-bold text-white shadow-[0_9px_22px_#0005]">+2</div>
+            <div class="fundo-coringa mr-[-15px] grid h-[116px] w-[81px] -translate-y-[13px] rotate-[11deg] place-items-center rounded-[15px] border-[5px] border-white font-display text-[17px] font-bold text-white shadow-[0_9px_22px_#0005]">UNO</div>
           </div>
         </div>
-        <div class="cartao-entrada">
-          <div class="abas-entrada" role="tablist">
-            <button class="aba ativa" data-tab="criar" role="tab" aria-selected="true">Criar sala</button>
-            <button class="aba" data-tab="entrar" role="tab" aria-selected="false">Entrar com código</button>
+
+        <div class="rounded-2xl border border-white/[.07] bg-painel/90 p-5 shadow-[0_24px_70px_#0003] md:p-[27px]">
+          <div class="grid grid-cols-2 gap-1.5 rounded-[10px] bg-fundo p-[5px]" role="tablist">
+            <button class="aba rounded-[7px] bg-painel-claro px-1.5 py-[11px] text-[13px] text-texto" data-tab="criar" role="tab" aria-selected="true">Criar sala</button>
+            <button class="aba rounded-[7px] px-1.5 py-[11px] text-[13px] text-secundario" data-tab="entrar" role="tab" aria-selected="false">Entrar com código</button>
           </div>
-          <form id="formulario-criar" class="formulario-entrada">
-            <label for="nome-criador">Seu nome</label>
-            <input id="nome-criador" name="nome" maxlength="20" placeholder="Como podemos te chamar?" autocomplete="nickname" required>
-            <button class="botao-principal" type="submit">Criar uma sala <span>→</span></button>
+
+          <form id="formulario-criar" class="flex flex-col pt-[27px]">
+            <label for="nome-criador" class="mb-2 text-xs font-semibold text-[#d3dae5]">Seu nome</label>
+            <input id="nome-criador" name="nome" maxlength="20" placeholder="Como podemos te chamar?" autocomplete="nickname" required
+              class="mb-5 w-full rounded-lg border border-[#34445b] bg-[#111b2b] px-3.5 py-[13px] text-texto outline-none placeholder:text-[#718096] focus:border-destaque">
+            <button class="flex w-full items-center justify-between rounded-lg bg-destaque px-4 py-3.5 font-bold text-[#152033] hover:bg-[#ffda70] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" type="submit">Criar uma sala <span class="text-[19px]">→</span></button>
           </form>
-          <form id="formulario-entrar" class="formulario-entrada oculto">
-            <label for="nome-jogador">Seu nome</label>
-            <input id="nome-jogador" name="nome" maxlength="20" placeholder="Como podemos te chamar?" autocomplete="nickname" required>
-            <label for="campo-codigo-sala">Código da sala</label>
-            <input id="campo-codigo-sala" name="codigoSala" maxlength="6" placeholder="Ex.: A1B2C3" class="campo-codigo" required>
-            <button class="botao-principal" type="submit">Entrar na partida <span>→</span></button>
+
+          <form id="formulario-entrar" class="flex hidden flex-col pt-[27px]">
+            <label for="nome-jogador" class="mb-2 text-xs font-semibold text-[#d3dae5]">Seu nome</label>
+            <input id="nome-jogador" name="nome" maxlength="20" placeholder="Como podemos te chamar?" autocomplete="nickname" required
+              class="mb-5 w-full rounded-lg border border-[#34445b] bg-[#111b2b] px-3.5 py-[13px] text-texto outline-none placeholder:text-[#718096] focus:border-destaque">
+            <label for="campo-codigo-sala" class="mb-2 text-xs font-semibold text-[#d3dae5]">Código da sala</label>
+            <input id="campo-codigo-sala" name="codigoSala" maxlength="6" placeholder="Ex.: A1B2C3" required
+              class="mb-5 w-full rounded-lg border border-[#34445b] bg-[#111b2b] px-3.5 py-[13px] uppercase tracking-[.15em] text-texto outline-none placeholder:text-[#718096] focus:border-destaque">
+            <button class="flex w-full items-center justify-between rounded-lg bg-destaque px-4 py-3.5 font-bold text-[#152033] hover:bg-[#ffda70] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" type="submit">Entrar na partida <span class="text-[19px]">→</span></button>
           </form>
-          <p class="nota-entrada">Sem cadastro. Só diversão.</p>
+
+          <p class="mt-[19px] text-center text-[11px] text-secundario">Sem cadastro. Só diversão.</p>
         </div>
       </section>
 
-      <section id="tela-sala" class="tela-sala oculto" aria-live="polite">
-        <div class="cabecalho-sala">
-          <div><p class="rotulo-secao">SALA DE JOGO</p><h1 id="titulo-sala">Sala</h1></div>
-          <button id="botao-sair" class="botao-discreto">Sair da sala</button>
-        </div>
-        <div id="painel-espera" class="painel-espera oculto">
-          <div class="texto-espera">
-            <div class="area-codigo-sala"><span>CÓDIGO DA SALA</span><button id="botao-copiar-codigo" class="campo-codigo-sala"></button></div>
-            <p>Compartilhe o código para chamar outros jogadores.</p>
+      <!-- Tela da sala -->
+      <section id="tela-sala" class="mx-auto hidden max-w-[880px]" aria-live="polite">
+        <div class="mb-[27px] flex items-end justify-between">
+          <div>
+            <p class="text-[11px] font-bold tracking-[.18em] text-destaque">SALA DE JOGO</p>
+            <h1 id="titulo-sala" class="mt-1.5 font-display text-[31px] font-bold leading-[1.04] tracking-[-.055em] md:text-[39px]">Sala</h1>
           </div>
-          <div class="lista-jogadores-sala">
-            <h2>Jogadores <span id="contagem-jogadores"></span></h2>
-            <div id="lista-jogadores" class="lista-jogadores"></div>
-            <button id="botao-iniciar" class="botao-principal" disabled>Iniciar partida <span>→</span></button>
-            <p id="dica-inicio" class="dica">Aguardando mais jogadores (mínimo 2).</p>
+          <button id="botao-sair" class="rounded-[7px] border border-white/[.15] px-[13px] py-[9px] text-xs text-secundario hover:border-white/40 hover:text-texto">Sair da sala</button>
+        </div>
+
+        <!-- Espera -->
+        <div id="painel-espera" class="grid hidden gap-[22px] rounded-2xl border border-white/[.07] bg-painel/90 p-[22px] md:grid-cols-2 md:gap-7 md:p-[30px]">
+          <div>
+            <div class="flex flex-col gap-[9px]">
+              <span class="text-[10px] font-bold tracking-[.15em] text-secundario">CÓDIGO DA SALA</span>
+              <button id="botao-copiar-codigo" class="w-fit rounded-[7px] border border-dashed border-white/[.28] bg-fundo px-3 py-1.5 font-display text-[25px] font-bold tracking-[.19em] text-destaque hover:border-destaque"></button>
+            </div>
+            <p class="mt-[15px] text-[13px] leading-[1.6] text-secundario">Compartilhe o código para chamar outros jogadores.</p>
+          </div>
+          <div>
+            <h2 class="font-display text-[17px] font-semibold">Jogadores <span id="contagem-jogadores" class="font-sans text-xs font-normal text-secundario"></span></h2>
+            <div id="lista-jogadores" class="mb-5 mt-[13px]"></div>
+            <button id="botao-iniciar" class="flex w-full items-center justify-between rounded-lg bg-destaque px-4 py-3.5 font-bold text-[#152033] hover:bg-[#ffda70] disabled:cursor-not-allowed disabled:opacity-[.46] disabled:hover:bg-destaque" disabled>Iniciar partida <span class="text-[19px]">→</span></button>
+            <p id="dica-inicio" class="mt-2.5 text-center text-[11px] text-secundario">Aguardando mais jogadores (mínimo 2).</p>
           </div>
         </div>
 
-        <div id="painel-partida" class="painel-partida oculto">
-          <div class="dados-partida">
-            <span id="indicador-vez" class="indicador-vez"></span>
-            <span id="indicador-sentido" class="indicador-sentido"></span>
+        <!-- Partida -->
+        <div id="painel-partida" class="relative hidden min-h-[560px] rounded-2xl border border-white/[.07] bg-painel/90 px-[13px] pb-[22px] pt-[18px] md:px-6 md:pb-[26px] md:pt-[22px]">
+          <div class="flex justify-between text-xs text-secundario">
+            <span id="indicador-vez"></span>
+            <span id="indicador-sentido"></span>
           </div>
-          <div id="adversarios" class="adversarios"></div>
-          <div class="area-mesa">
-            <div class="monte-compra">
-              <button id="botao-comprar" class="carta-do-monte" aria-label="Comprar carta"><span>UNO</span></button>
-              <small id="quantidade-baralho"></small>
+          <div id="adversarios" class="flex min-h-[85px] flex-wrap justify-center gap-3 pb-2.5 pt-[22px]"></div>
+
+          <div class="flex min-h-[160px] items-center justify-center gap-[39px] md:min-h-[185px]">
+            <div class="flex flex-col items-center gap-2">
+              <button id="botao-comprar" aria-label="Comprar carta"
+                class="fundo-monte grid h-[106px] w-[72px] place-items-center rounded-[13px] border-[5px] border-white text-destaque shadow-[0_9px_24px_#0005] disabled:cursor-not-allowed disabled:opacity-65 disabled:grayscale-[.5] md:h-[120px] md:w-[83px]">
+                <span class="inline-block -rotate-[25deg] rounded-[20px] border-2 border-destaque px-1 py-[5px] font-display text-[17px] font-bold italic">UNO</span>
+              </button>
+              <small id="quantidade-baralho" class="text-[10px] text-secundario"></small>
             </div>
-            <div class="area-descarte">
-              <div id="carta-topo" class="carta-uno carta-topo"></div>
-              <span id="cor-ativa" class="cor-ativa"></span>
+            <div class="flex flex-col items-center gap-2">
+              <div id="carta-topo"></div>
+              <span id="cor-ativa" class="min-h-4 text-[10px] text-secundario"></span>
             </div>
           </div>
-          <p id="ultima-acao" class="ultima-acao"></p>
-          <div class="area-mao">
-            <div class="cabecalho-mao"><h2>Sua mão</h2><span id="quantidade-cartas"></span></div>
-            <div id="mao" class="mao"></div>
+
+          <p id="ultima-acao" class="min-h-[19px] text-center text-xs text-[#c1ccda]"></p>
+
+          <div class="border-t border-white/[.08] pt-[17px]">
+            <div class="mb-[13px] flex items-center justify-between">
+              <h2 class="font-display text-[17px] font-semibold">Sua mão</h2>
+              <span id="quantidade-cartas" class="text-[11px] text-secundario"></span>
+            </div>
+            <div id="mao" class="flex flex-wrap justify-center gap-1.5 md:gap-2"></div>
           </div>
-          <div id="faixa-vencedor" class="faixa-vencedor oculto"></div>
+
+          <div id="faixa-vencedor" class="mt-[15px] hidden text-center font-display text-[19px] font-bold text-destaque"></div>
         </div>
       </section>
     </main>
-    <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
-    <dialog id="dialogo-cores" class="dialogo-cores">
+
+    <div id="aviso" class="pointer-events-none fixed bottom-6 left-1/2 z-10 max-w-[calc(100vw-32px)] -translate-x-1/2 translate-y-3 rounded-[9px] border border-white/[.13] bg-[#26354c] px-[17px] py-3 text-[13px] text-texto opacity-0 shadow-[0_12px_35px_#0005] transition duration-200" role="status" aria-live="polite"></div>
+
+    <dialog id="dialogo-cores" class="rounded-[14px] border border-white/[.14] bg-painel p-[25px] text-texto shadow-[0_15px_70px_#0009] backdrop:bg-[#080e18c9]">
       <form method="dialog">
-        <h2>Escolha uma cor</h2>
-        <div class="opcoes-de-cor">
-          <button value="vermelho" class="opcao-cor vermelho" aria-label="Vermelho"></button>
-          <button value="amarelo" class="opcao-cor amarelo" aria-label="Amarelo"></button>
-          <button value="verde" class="opcao-cor verde" aria-label="Verde"></button>
-          <button value="azul" class="opcao-cor azul" aria-label="Azul"></button>
+        <h2 class="mb-[18px] font-display text-lg font-semibold">Escolha uma cor</h2>
+        <div class="flex gap-3">
+          <button type="submit" value="vermelho" class="opcao-cor h-[47px] w-[47px] rounded-full border-[3px] border-white bg-uno-vermelho shadow-[0_3px_12px_#0006] transition hover:scale-110" aria-label="Vermelho"></button>
+          <button type="submit" value="amarelo" class="opcao-cor h-[47px] w-[47px] rounded-full border-[3px] border-white bg-uno-amarelo shadow-[0_3px_12px_#0006] transition hover:scale-110" aria-label="Amarelo"></button>
+          <button type="submit" value="verde" class="opcao-cor h-[47px] w-[47px] rounded-full border-[3px] border-white bg-uno-verde shadow-[0_3px_12px_#0006] transition hover:scale-110" aria-label="Verde"></button>
+          <button type="submit" value="azul" class="opcao-cor h-[47px] w-[47px] rounded-full border-[3px] border-white bg-uno-azul shadow-[0_3px_12px_#0006] transition hover:scale-110" aria-label="Azul"></button>
         </div>
       </form>
     </dialog>
